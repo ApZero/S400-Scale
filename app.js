@@ -56,4 +56,4 @@ document.addEventListener('change',async e=>{const t=e.target;try{if(t.id==='fil
 else if(t.id==='res'){const j=JSON.parse(await t.files[0].text());if(!Array.isArray(j.rows))throw Error('No es un respaldo válido');D={rows:j.rows,prof:j.prof||{}};save()}
 else if(t.dataset.p){(D.prof[who]??={})[t.dataset.p]=t.value;save()}else if(t.id==='x')X=t.value;else if(t.id==='y')Y=t.value;else if(t.id==='from')from=t.value;else if(t.id==='to')to=t.value;render()}catch(err){alert('No se pudo leer: '+err.message)}});
 function backup(){if(!D.rows.length)return;const b=load('s400bk',[]),day=new Date().toISOString().slice(0,10);if(b.at(-1)?.day!==day)put('s400bk',[...b,{day,data:D}].slice(-7))}
-backup();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+backup();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
