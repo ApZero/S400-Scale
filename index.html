@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Báscula S400</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#A8492F">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#A8492F">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3EBD8;--card:#FBF6E9;--ink:#2F2A20;--mut:#756B57;--ter:#A8492F;--oli:#5F6B2D;--och:#B8862B;--line:#DCCFAF;color-scheme:light}
@@ -18,4 +18,6 @@ svg{width:100%;height:auto;display:block}table{border-collapse:collapse;font:12p
 #menu{position:relative}summary{cursor:pointer}#menu>summary{list-style:none;border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:var(--card)}
 #menu>div{position:absolute;right:0;z-index:5;width:240px;display:flex;flex-direction:column;gap:8px}
 #per{display:flex;gap:4px;margin-top:8px}#per button{flex:1;padding:7px 2px;font-size:13px;white-space:nowrap}
-</style></head><body><header><div id="top"><h1>S400 <small class="m">v4</small></h1><button id="prof" data-cycle="1" hidden></button><details id="menu"><summary aria-label="Menú">☰</summary><div class="card"><label class="btn">Importar CSV<input id="file" type="file" accept=".csv,text/csv" multiple hidden></label><button data-t="Datos">Perfiles y datos</button><b>Horas que cuentan</b><div class="row">de <select id="h0"></select> a <select id="h1"></select></div></div></details></div><div id="per"></div><div id="note" class="m"></div></header><main id="app"></main><nav id="nav"></nav><script src="app.js"></script></body></html>
+header{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+body{padding-top:0}
+</style></head><body><header><div id="top"><h1>S400 <small class="m">v5</small></h1><button id="prof" data-cycle="1" hidden></button><details id="menu"><summary aria-label="Menú">☰</summary><div class="card"><label class="btn">Importar CSV<input id="file" type="file" accept=".csv,text/csv" multiple hidden></label><button data-t="Datos">Perfiles y datos</button><button id="diag">Revisar instalación</button><b>Horas que cuentan</b><div class="row">de <select id="h0"></select> a <select id="h1"></select></div></div></details></div><div id="per"></div><div id="note" class="m"></div></header><main id="app"></main><nav id="nav"></nav><script src="app.js"></script></body></html>

@@ -65,4 +65,8 @@ document.addEventListener('change',async e=>{const t=e.target;try{if(t.id==='fil
 else if(t.id==='res'){const j=JSON.parse(await t.files[0].text());if(!Array.isArray(j.rows))throw Error('No es un respaldo válido');D={...j,prof:j.prof||{}};save();$('#h0').value=D.h0??0;$('#h1').value=D.h1??24}
 else if(t.dataset.show!=null){D.hidden=(D.hidden||[]).filter(u=>u!==t.dataset.show);if(!t.checked)D.hidden.push(t.dataset.show);save()}else if(t.id==='h0'||t.id==='h1'){D[t.id]=+t.value;save()}else if(t.dataset.p){(D.prof[who]??={})[t.dataset.p]=t.value;save()}else if(t.id==='x')X=t.value;else if(t.id==='y')Y=t.value;else if(t.id==='from')from=t.value;else if(t.id==='to')to=t.value;render()}catch(err){alert('No se pudo leer: '+err.message)}});
 function backup(){if(!D.rows.length)return;const b=load('s400bk',[]),day=new Date().toISOString().slice(0,10);if(b.at(-1)?.day!==day)put('s400bk',[...b,{day,data:D}].slice(-7))}
+async function diag(){const out=[location.protocol==='https:'?'HTTPS: bien':'Falta HTTPS'];
+for(const u of ['index.html','app.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png']){try{const r=await fetch(u,{cache:'reload'});out.push(u+': '+(r.ok?'bien':'ERROR '+r.status))}catch{out.push(u+': sin conexión')}}
+const sw=await navigator.serviceWorker?.getRegistration();out.push('Service worker: '+(sw?.active?'activo':'NO activo'));out.push(matchMedia('(display-mode: standalone)').matches?'Abierta como app instalada':'Abierta en el navegador');alert(out.join('\n'))}
+$('#diag').addEventListener('click',diag);
 backup();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
